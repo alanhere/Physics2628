@@ -5,6 +5,24 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-01-vector-components",
+      "date": "2026-12-01",
+      "topic": "Mechanics",
+      "title": "Vector components",
+      "summary": "We resolved a vector into its horizontal and vetical components . We used the these components to solve problems",
+      "intentions": [],
+      "activities": [],
+      "homework": "Questions 1 2 3 on page 63 in the book.",
+      "due": "2026-12-04",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-01-vector-components-resource-1",
+        "lesson-2026-12-01-vector-components-resource-2",
+        "lesson-2026-12-01-vector-components-resource-3"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-11-27-adding-vectors",
       "date": "2026-11-27",
       "topic": "Mechanics",
@@ -1017,6 +1035,30 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to Adding Vectors",
       "url": "https://www.youtube.com/watch?v=akkV5XmzSzs"
+    },
+    {
+      "id": "lesson-2026-12-01-vector-components-resource-1",
+      "title": "Vector Components.pptx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Vector components",
+      "url": "uploads/lesson-2026-12-01-vector-components-Vector-Components.pptx"
+    },
+    {
+      "id": "lesson-2026-12-01-vector-components-resource-2",
+      "title": "Vetors notes and examples.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Vector components",
+      "url": "uploads/lesson-2026-12-01-vector-components-Vetors-notes-and-examples.pdf"
+    },
+    {
+      "id": "lesson-2026-12-01-vector-components-resource-3",
+      "title": "resolving vectors",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Vector components",
+      "url": "https://www.youtube.com/watch?v=2kHCvtTjOJs"
     }
   ],
   "skills": [
