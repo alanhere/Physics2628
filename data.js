@@ -5,6 +5,27 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-11-24-determine-g-by-freefall",
+      "date": "2026-11-24",
+      "topic": "Mechanics",
+      "title": "Determine g by freefall",
+      "summary": "Today we looked at the investigation in determining the acceleration due to gravity using the free fall method.",
+      "intentions": [],
+      "activities": [],
+      "homework": "write up the experiment  using the 10 step method.",
+      "due": "2026-11-27",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-11-24-determine-g-by-freefall-resource-1",
+        "lesson-2026-11-24-determine-g-by-freefall-resource-2",
+        "lesson-2026-11-24-determine-g-by-freefall-resource-3",
+        "lesson-2026-11-24-determine-g-by-freefall-resource-4",
+        "lesson-2026-11-24-determine-g-by-freefall-resource-5",
+        "lesson-2026-11-24-determine-g-by-freefall-resource-6"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-11-23-veritcal-motion",
       "date": "2026-11-23",
       "topic": "Mechanics",
@@ -906,6 +927,54 @@ window.HUB_DATA = {
       "url": "uploads/resource-standalone-mwtrjizj-3gmbv3-5th-Year-Physics-November-2026-Solutions.pdf",
       "placement": "resources",
       "standalone": true
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-1",
+      "title": "free fall  experimental data.docx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Determine g by freefall",
+      "url": "uploads/lesson-2026-11-24-determine-g-by-freefall-free-fall-experimental-data.docx"
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-2",
+      "title": "PEER Conclusion Acceleration Due to Gravity.docx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Determine g by freefall",
+      "url": "uploads/lesson-2026-11-24-determine-g-by-freefall-PEER-Conclusion-Acceleration-Due-to-Gravity.docx"
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-3",
+      "title": "g by free fall experiment.pptx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Determine g by freefall",
+      "url": "uploads/lesson-2026-11-24-determine-g-by-freefall-g-by-free-fall-experiment.pptx"
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-4",
+      "title": "physics 24-9-26.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Determine g by freefall",
+      "url": "uploads/lesson-2026-11-24-determine-g-by-freefall-physics-24-9-26.pdf"
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-5",
+      "title": "Experimental method for freefall",
+      "topic": "Mechanics",
+      "type": "Link",
+      "description": "Attached to Determine g by freefall",
+      "url": "https://digital.folens.ie/post-primary/programmes/RealWorldPhysics/2ndEd/resources/GuestView/Experiment%206.2.mp4"
+    },
+    {
+      "id": "lesson-2026-11-24-determine-g-by-freefall-resource-6",
+      "title": "Calculations and graph to determine g by freefall",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Determine g by freefall",
+      "url": "https://www.youtube.com/watch?v=JmVu5bbmpAI"
     }
   ],
   "skills": [
