@@ -5,6 +5,24 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-11-27-adding-vectors",
+      "date": "2026-11-27",
+      "topic": "Mechanics",
+      "title": "Adding Vectors",
+      "summary": "today we looked at adding vectors.",
+      "intentions": [],
+      "activities": [],
+      "homework": "complete the worksheet on vector addition.",
+      "due": "2026-11-30",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-11-27-adding-vectors-resource-1",
+        "lesson-2026-11-27-adding-vectors-resource-2",
+        "lesson-2026-11-27-adding-vectors-resource-3"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-11-24-determine-g-by-freefall",
       "date": "2026-11-24",
       "topic": "Mechanics",
@@ -975,6 +993,30 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to Determine g by freefall",
       "url": "https://www.youtube.com/watch?v=JmVu5bbmpAI"
+    },
+    {
+      "id": "lesson-2026-11-27-adding-vectors-resource-1",
+      "title": "Vector Addition Homework.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Adding Vectors",
+      "url": "uploads/lesson-2026-11-27-adding-vectors-Vector-Addition-Homework.pdf"
+    },
+    {
+      "id": "lesson-2026-11-27-adding-vectors-resource-2",
+      "title": "Chapter 3b vectors.pptx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Adding Vectors",
+      "url": "uploads/lesson-2026-11-27-adding-vectors-Chapter-3b-vectors.pptx"
+    },
+    {
+      "id": "lesson-2026-11-27-adding-vectors-resource-3",
+      "title": "adding right angled vectors",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Adding Vectors",
+      "url": "https://www.youtube.com/watch?v=akkV5XmzSzs"
     }
   ],
   "skills": [
