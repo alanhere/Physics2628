@@ -5,6 +5,25 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors",
+      "date": "2026-12-08",
+      "topic": "Mechanics",
+      "title": "Verifying the Law of Addition of Vectors",
+      "summary": "We did the investigation of Verifying the Law of Addition of Vectors for Forces using the force board.\nWe looked at the experiment for determining the acceleration due to gravity using a pendulum and for homework will use secondary data to verify the model for the pendulum",
+      "intentions": [],
+      "activities": [],
+      "homework": "Write up the investigation of Verifying the Law of Addition of Vectors for Forces using the force board\nWrite up the determination of g using secondary data.",
+      "due": "2026-12-11",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-1",
+        "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-2",
+        "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-3",
+        "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-4"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-12-07-projectile-motion",
       "date": "2026-12-07",
       "topic": "Mechanics",
@@ -1128,6 +1147,38 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to Projectile Motion",
       "url": "https://www.youtube.com/watch?v=k_vyqT5GLIk"
+    },
+    {
+      "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-1",
+      "title": "4.2 Projectiles Worked Solutions.docx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Verifying the Law of Addition of Vectors",
+      "url": "uploads/lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-4.2-Projectiles-Worked-Solutions.docx"
+    },
+    {
+      "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-2",
+      "title": "Experiment to verify the addition of two vectors BW.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Verifying the Law of Addition of Vectors",
+      "url": "uploads/lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-Experiment-to-verify-the-addition-of-two-vectors-BW.pdf"
+    },
+    {
+      "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-3",
+      "title": "Exemplar Experimental  Verifying the Law of Addition of Vectors for Forces.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Verifying the Law of Addition of Vectors",
+      "url": "uploads/lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-Exemplar-Experimental-Verifying-the-Law-of-Addition-of-Vectors-for-Forces.pdf"
+    },
+    {
+      "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-resource-4",
+      "title": "Instructions investigation of Verifying the Law of Addition of Vectors for Forces using the force board",
+      "topic": "Mechanics",
+      "type": "Link",
+      "description": "Attached to Verifying the Law of Addition of Vectors",
+      "url": "https://library.folens.ie/content/RealWorldPhysics/2ndEdition/resources/Video/Experiment%207.1%20A.mp4"
     }
   ],
   "skills": [
