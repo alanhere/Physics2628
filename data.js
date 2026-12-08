@@ -5,6 +5,27 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-07-projectile-motion",
+      "date": "2026-12-07",
+      "topic": "Mechanics",
+      "title": "Projectile Motion",
+      "summary": "We looked at a number of scenarios and analysed the components and hence the useful data and information we can glean from them to solve questions .",
+      "intentions": [],
+      "activities": [],
+      "homework": "From the activity book, do questions 1 to 5 pages 22-23.",
+      "due": "2026-12-08",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-07-projectile-motion-resource-1",
+        "lesson-2026-12-07-projectile-motion-resource-2",
+        "lesson-2026-12-07-projectile-motion-resource-3",
+        "lesson-2026-12-07-projectile-motion-resource-4",
+        "lesson-2026-12-07-projectile-motion-resource-5",
+        "lesson-2026-12-07-projectile-motion-resource-6"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-12-01-vector-components",
       "date": "2026-12-01",
       "topic": "Mechanics",
@@ -1059,6 +1080,54 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to Vector components",
       "url": "https://www.youtube.com/watch?v=2kHCvtTjOJs"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-1",
+      "title": "Projectiles (1).pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Projectile Motion",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-Projectiles-1-.pdf"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-2",
+      "title": "Vetors notes and examples.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Projectile Motion",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-Vetors-notes-and-examples.pdf"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-3",
+      "title": "notes_solutions Vector Worksheet.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Projectile Motion",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-notes_solutions-Vector-Worksheet.pdf"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-4",
+      "title": "4.2 Projectiles Worked Solutions.docx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Projectile Motion",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-4.2-Projectiles-Worked-Solutions.docx"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-5",
+      "title": "Mythbusters dropped versus fired bullet",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Projectile Motion",
+      "url": "https://www.youtube.com/watch?v=tF_zv3TCT1U"
+    },
+    {
+      "id": "lesson-2026-12-07-projectile-motion-resource-6",
+      "title": "Why bullets don't fly straight",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Projectile Motion",
+      "url": "https://www.youtube.com/watch?v=k_vyqT5GLIk"
     }
   ],
   "skills": [
