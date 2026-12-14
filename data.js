@@ -5,6 +5,24 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-14-momentum",
+      "date": "2026-12-14",
+      "topic": "Mechanics",
+      "title": "MOMENTUM",
+      "summary": "Today we looked at the definition of momentum and solving some common questions using the formula p=mv.\nWe also looked at graphing the secondary data for the pendulum ( page 26 Activity book) and looked at the imact of changing the variable that was plotted on the X and Y axis especially its impact upon the slope.",
+      "intentions": [],
+      "activities": [],
+      "homework": "Activity book. Page 30 Questions 1 to 5",
+      "due": "2026-12-15",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-14-momentum-resource-1",
+        "lesson-2026-12-14-momentum-resource-2",
+        "lesson-2026-12-14-momentum-resource-3"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-12-08-verifying-the-law-of-addition-of-vectors",
       "date": "2026-12-08",
       "topic": "Mechanics",
@@ -1179,6 +1197,30 @@ window.HUB_DATA = {
       "type": "Link",
       "description": "Attached to Verifying the Law of Addition of Vectors",
       "url": "https://library.folens.ie/content/RealWorldPhysics/2ndEdition/resources/Video/Experiment%207.1%20A.mp4"
+    },
+    {
+      "id": "lesson-2026-12-14-momentum-resource-1",
+      "title": "Chap 5  Momentum-introduction.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to MOMENTUM",
+      "url": "uploads/lesson-2026-12-14-momentum-Chap-5-Momentum-introduction.pdf"
+    },
+    {
+      "id": "lesson-2026-12-14-momentum-resource-2",
+      "title": "Simple_Pendulum_Worked_Solution.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to MOMENTUM",
+      "url": "uploads/lesson-2026-12-14-momentum-Simple_Pendulum_Worked_Solution.pdf"
+    },
+    {
+      "id": "lesson-2026-12-14-momentum-resource-3",
+      "title": "Intro to Momentum",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to MOMENTUM",
+      "url": "https://www.youtube.com/watch?v=HPVvvT-EM6M"
     }
   ],
   "skills": [
