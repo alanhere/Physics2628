@@ -1268,5 +1268,67 @@ window.HUB_DATA = {
         "Keep a record of sources"
       ]
     }
+  ],
+  "solutions": [
+    {
+      "id": "solutions-mxov9r58-w5he",
+      "date": "2026-12-15",
+      "title": "Solutions to November Exam",
+      "url": "uploads/resource-standalone-mwtrjizj-3gmbv3-5th-Year-Physics-November-2026-Solutions.pdf"
+    },
+    {
+      "id": "solutions-mxov9r58-jyln",
+      "date": "2026-12-14",
+      "title": "Simple_Pendulum_Worked_Solution.pdf",
+      "url": "uploads/lesson-2026-12-14-momentum-Simple_Pendulum_Worked_Solution.pdf"
+    },
+    {
+      "id": "solutions-mxov9r58-jlv5",
+      "date": "2026-12-08",
+      "title": "4.2 Projectiles Worked Solutions.docx",
+      "url": "uploads/lesson-2026-12-08-verifying-the-law-of-addition-of-vectors-4.2-Projectiles-Worked-Solutions.docx"
+    },
+    {
+      "id": "solutions-mxov9r58-7q4x",
+      "date": "2026-12-07",
+      "title": "notes_solutions Vector Worksheet.pdf",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-notes_solutions-Vector-Worksheet.pdf"
+    },
+    {
+      "id": "solutions-mxov9r58-kpqv",
+      "date": "2026-12-07",
+      "title": "4.2 Projectiles Worked Solutions.docx",
+      "url": "uploads/lesson-2026-12-07-projectile-motion-4.2-Projectiles-Worked-Solutions.docx"
+    },
+    {
+      "id": "solutions-mxov9r58-l33y",
+      "date": "2026-11-23",
+      "title": "Veritcal motion eqautions worked examples",
+      "url": "https://www.youtube.com/watch?v=Wkh1szAoFmA"
+    },
+    {
+      "id": "solutions-mxov9r58-olkj",
+      "date": "2026-11-06",
+      "title": "Midterm Refraction and Lens Test  Solutions.pdf",
+      "url": "uploads/lesson-2026-11-06-acceleration-Midterm-Refraction-and-Lens-Test-Solutions.pdf"
+    },
+    {
+      "id": "solutions-mxov9r58-gd2j",
+      "date": "2026-11-03",
+      "title": "activity book Displacement and Velocity Answers.pdf",
+      "url": "uploads/lesson-2026-11-03-velocity-and-an-investigation-activity-book-Displacement-and-Velocity-Answers.pdf"
+    },
+    {
+      "id": "solutions-mxov9r57-01mb",
+      "date": "2026-10-13",
+      "title": "convex lens solutions.pdf",
+      "url": "uploads/lesson-2026-10-13-converging-lenses-convex-lens-solutions.pdf"
+    },
+    {
+      "id": "solutions-mxov9r57-3nz8",
+      "date": "2026-10-13",
+      "title": "5th Year Critical Angle Questions Worked Solutions.pdf",
+      "url": "uploads/lesson-2026-10-13-converging-lenses-5th-Year-Critical-Angle-Questions-Worked-Solutions.pdf"
+    }
   ]
 };
