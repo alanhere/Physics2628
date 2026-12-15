@@ -5,6 +5,24 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-15-conservation-of-momentum",
+      "date": "2026-12-15",
+      "topic": "Mechanics",
+      "title": "Conservation of Momentum",
+      "summary": "Today we looked at collisions and the principle of conservation of momentum .\nWe applied momentum before = momentum afterwards to a number of questions.",
+      "intentions": [],
+      "activities": [],
+      "homework": "On Page 72-73 ( Textbook) questions 1 to 6.\nRead pages 69-71.\nLook at the video on the experiment to verify the principle of conservation of momentum,",
+      "due": "2026-12-18",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-15-conservation-of-momentum-resource-1",
+        "lesson-2026-12-15-conservation-of-momentum-resource-2",
+        "lesson-2026-12-15-conservation-of-momentum-resource-3"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-12-14-momentum",
       "date": "2026-12-14",
       "topic": "Mechanics",
@@ -1221,6 +1239,30 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to MOMENTUM",
       "url": "https://www.youtube.com/watch?v=HPVvvT-EM6M"
+    },
+    {
+      "id": "lesson-2026-12-15-conservation-of-momentum-resource-1",
+      "title": "Conservation Of Momentum.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Conservation of Momentum",
+      "url": "uploads/lesson-2026-12-15-conservation-of-momentum-Conservation-Of-Momentum.pdf"
+    },
+    {
+      "id": "lesson-2026-12-15-conservation-of-momentum-resource-2",
+      "title": "Chpt5 Collisions.pptx",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to Conservation of Momentum",
+      "url": "uploads/lesson-2026-12-15-conservation-of-momentum-Chpt5-Collisions.pptx"
+    },
+    {
+      "id": "lesson-2026-12-15-conservation-of-momentum-resource-3",
+      "title": "Two objects Colliding",
+      "topic": "Mechanics",
+      "type": "Video",
+      "description": "Attached to Conservation of Momentum",
+      "url": "https://youtu.be/VVC_9Qi6zvw?si=1FqsuhcwYStSz4HW"
     }
   ],
   "skills": [
