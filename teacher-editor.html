@@ -64,16 +64,31 @@
 <p id="manage-status" class="status" role="status" aria-live="polite"></p>
 </section>
 <section class="editor-panel" style="margin-top:22px" aria-labelledby="solutions-heading">
-<h2 id="solutions-heading">📝 Homework solutions</h2>
-<p>Release solutions for an existing lesson when students are ready. Choose a PDF to upload <strong>at release time</strong>, or paste a YouTube/website link. Nothing is uploaded or published while withheld.</p>
-<div class="editor-actions"><button type="button" id="sol-load" class="secondary">↻ Load lessons for solutions</button></div>
-<div class="field"><label for="sol-lesson">Lesson</label><select id="sol-lesson"><option value="">Load published lessons first…</option></select></div>
-<div class="field"><label for="sol-file">Solution PDF (optional)</label><input id="sol-file" type="file" accept=".pdf,application/pdf"></div>
-<div class="field"><label for="sol-url">Or solution video / website URL</label><input id="sol-url" type="url" placeholder="https://..."></div>
-<div class="field"><label for="sol-label">Link label</label><input id="sol-label" value="View homework solutions" maxlength="100"></div>
-<div class="editor-actions"><button id="sol-release" type="button">Release solutions</button><button id="sol-hide" type="button" class="secondary">Hide solutions</button></div>
+<h2 id="solutions-heading">📝 Solutions</h2>
+<p>Add a set of solutions for the Solutions tab: a date, a short title, then either a PDF or a link (for example Google Drive). Students see them as soon as the site updates.</p>
+<form id="sol-form">
+<div class="editor-grid" style="margin-top:0">
+<div>
+<div class="field"><label for="sol-date">Date *</label><input id="sol-date" type="date" required></div>
+<div class="field"><label for="sol-title">Short title *</label><input id="sol-title" required maxlength="120" placeholder="e.g. Page 30, questions 1 to 5"></div>
+</div><div>
+<div class="field"><label for="sol-file">Solutions PDF</label><input id="sol-file" type="file" accept=".pdf,application/pdf"><small>20 MB maximum. Leave empty if you are pasting a link.</small></div>
+<div class="field"><label for="sol-url">Or a link (Google Drive, YouTube, a website)</label><input id="sol-url" type="url" placeholder="https://..."></div>
+</div></div>
+<div class="editor-actions"><button type="submit" id="sol-save">Publish solutions</button><button type="button" id="sol-clear" class="secondary">Clear / cancel edit</button></div>
 <p id="sol-status" class="status" role="status" aria-live="polite"></p>
-<p><small>Important: Hiding removes the link from the site, but does not remove an already uploaded public PDF from GitHub. Previously shared URLs can still work. Do not release confidential material to a public repository.</small></p>
+</form>
+<h3>Link files already on the site</h3>
+<p>Some solutions are already uploaded as files attached to lessons. Tick the ones you want on the Solutions tab. The file is linked, not copied or uploaded again, and it stays on its lesson too.</p>
+<div class="editor-actions"><button type="button" id="sol-import-load" class="secondary">↻ Find existing files</button></div>
+<label style="display:none;font-weight:600" id="sol-import-all-wrap"><input type="checkbox" id="sol-import-all"> Show every file, not only ones that look like solutions</label>
+<div id="sol-import" aria-live="polite"></div>
+<div class="editor-actions"><button type="button" id="sol-import-add" hidden>Add ticked files to the Solutions tab</button></div>
+<p id="sol-import-status" class="status" role="status" aria-live="polite"></p>
+<h3>All solutions</h3>
+<p>Load the list from GitHub to edit or remove an entry. Removing an entry does not delete an uploaded PDF.</p>
+<div class="editor-actions"><button type="button" id="sol-load" class="secondary">↻ Load solutions</button></div>
+<div id="sol-list" aria-live="polite">Select “Load solutions” to begin.</div>
 </section>
 <section class="editor-panel" style="margin-top:22px" aria-labelledby="standalone-heading">
 <h2 id="standalone-heading">Manage all resources</h2><p>Load every resource from GitHub, including original sample resources and resources attached to lessons. Add, edit or remove resource listings without creating a lesson. Resources referenced by lessons are protected from accidental deletion.</p>
@@ -359,42 +374,122 @@ $('copy').addEventListener('click',async()=>{
  catch(e){$('status').textContent='Copy unavailable in this browser. Use Download instead.';}
 });
 
-// Homework solutions: only publish solution bytes and URLs when the teacher explicitly releases them.
-function populateSolutionLessons(lessons){
- const select=$('sol-lesson'),chosen=select.value;
- select.replaceChildren(new Option('Choose a lesson…',''));
- for(const l of [...lessons].sort((a,b)=>String(b.date).localeCompare(String(a.date))))select.add(new Option(l.date+' — '+l.title+(l.homeworkSolution?.url?' ✓ released':''),l.id));
- if([...select.options].some(o=>o.value===chosen))select.value=chosen;
+// Solutions: one simple entry per set of solutions (date, short title, and a PDF or link).
+let solSnapshot=null,solEditing=null;
+const solToday=()=>new Date().toLocaleDateString('en-CA');
+const solRender=()=>{
+ const host=$('sol-list');host.replaceChildren();
+ if(!solSnapshot){host.textContent='Select “Load solutions” to begin.';return;}
+ const list=[...(solSnapshot.data.solutions||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ if(!list.length){host.textContent='No solutions have been added yet.';return;}
+ for(const x of list){
+  const row=document.createElement('div');row.style.cssText='border-bottom:1px solid #d6e1f1;padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+  const info=document.createElement('span');info.style.flex='1 1 280px';
+  const name=document.createElement('strong');name.textContent=x.title||'(Untitled)';
+  const meta=document.createElement('small');meta.style.display='block';meta.textContent=(x.date||'No date')+' · '+(/^https?:/.test(x.url||'')?'Link':'Uploaded PDF');
+  info.append(name,meta);
+  const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edit';
+  edit.addEventListener('click',()=>{solEditing=structuredClone(x);$('sol-date').value=x.date||solToday();$('sol-title').value=x.title||'';$('sol-url').value=/^https?:/.test(x.url||'')?x.url:'';$('sol-file').value='';$('sol-save').textContent='Save changes';$('sol-status').textContent='Editing “'+x.title+'”. Leave the PDF and link empty to keep the current file.';$('solutions-heading').scrollIntoView({behavior:'smooth'});});
+  const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Remove';
+  del.addEventListener('click',()=>solDelete(x));
+  row.append(info,edit,del);host.append(row);
+ }
+};
+function solClear(){solEditing=null;$('sol-form').reset();$('sol-date').value=solToday();$('sol-save').textContent='Publish solutions';$('sol-status').textContent='';}
+$('sol-date').value=solToday();
+$('sol-clear').addEventListener('click',solClear);
+async function solCommit(transform,message,pdf){
+ const current=await fetchManaged();
+ const head=await manageApi(current.base+'/git/commits/'+current.sha);
+ const tree=[];
+ const next=transform(current.data);
+ if(pdf){const bytes=new Uint8Array(await pdf.file.arrayBuffer());const blob=await manageApi(current.base+'/git/blobs','POST',{content:bytesBase64(bytes),encoding:'base64'});tree.push({path:pdf.path,mode:'100644',type:'blob',sha:blob.sha});}
+ const dataBlob=await manageApi(current.base+'/git/blobs','POST',{content:jsString(next),encoding:'utf-8'});
+ tree.push({path:'data.js',mode:'100644',type:'blob',sha:dataBlob.sha});
+ const newTree=await manageApi(current.base+'/git/trees','POST',{base_tree:head.tree.sha,tree});
+ const commit=await manageApi(current.base+'/git/commits','POST',{message,tree:newTree.sha,parents:[current.sha]});
+ await manageApi(current.base+current.refPath.replace('/git/ref/','/git/refs/'),'PATCH',{sha:commit.sha,force:false});
+ solSnapshot={...current,data:next,sha:commit.sha};solRender();
+ return next;
 }
-async function solLoadLessons(){
- const current=await fetchManaged();populateSolutionLessons(current.data.lessons);return current;
-}
-$('sol-load').addEventListener('click',async()=>{const button=$('sol-load');button.disabled=true;$('sol-status').textContent='Loading published lessons from GitHub…';try{const snapshot=await solLoadLessons();$('sol-status').textContent=snapshot.data.lessons.length+' lessons available. Choose the lesson for these solutions.';}catch(e){$('sol-status').textContent='Could not load lessons: '+e.message;}finally{button.disabled=false;}});
-$('manage-load').addEventListener('click',()=>{if(managedSnapshot){populateSolutionLessons(managedSnapshot.data.lessons);}});
-$('sol-lesson').addEventListener('change',async()=>{try{const snap=await solLoadLessons();const l=snap.data.lessons.find(x=>x.id===$('sol-lesson').value);$('sol-status').textContent=l?.homeworkSolution?.url?'Solutions currently released. You can replace or hide them.':'No solutions released for this lesson.';}catch(e){$('sol-status').textContent=e.message;}});
-async function solPublish(hide){
- const id=$('sol-lesson').value,btn=$('sol-release'),status=$('sol-status');if(!id){status.textContent='Choose a lesson first.';return;}
- const file=$('sol-file').files[0],url=$('sol-url').value.trim();let parsed;
- if(!hide){if(!file&&!url){status.textContent='Choose a PDF or enter a solution link.';return;}if(file&&(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')||file.size>20*1024*1024)){status.textContent='Choose a PDF smaller than 20 MB.';return;}if(!file){try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error();}catch{status.textContent='Enter a valid http(s) URL.';return;}}}
- if(hide&&!confirm('Hide the solutions link from students? Previously published PDFs remain publicly accessible by their URL.'))return;
- btn.disabled=true;$('sol-hide').disabled=true;status.textContent=hide?'Hiding solutions…':'Preparing solutions…';
+$('sol-load').addEventListener('click',async()=>{const b=$('sol-load');b.disabled=true;$('sol-status').textContent='Loading from GitHub…';try{solSnapshot=await fetchManaged();solRender();$('sol-status').textContent=(solSnapshot.data.solutions||[]).length+' solutions loaded.';}catch(e){$('sol-status').textContent='Could not load: '+e.message;}finally{b.disabled=false;}});
+$('sol-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=$('sol-status'),date=$('sol-date').value,title=$('sol-title').value.trim(),file=$('sol-file').files[0]||null,link=$('sol-url').value.trim();
+ if(!date||!title){status.textContent='Enter a date and a short title.';return;}
+ if(file&&link){status.textContent='Choose a PDF or paste a link, not both.';return;}
+ if(!file&&!link&&!solEditing){status.textContent='Attach a PDF or paste a link.';return;}
+ if(file&&(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'||file.size>20*1024*1024)){status.textContent='Choose a PDF smaller than 20 MB.';return;}
+ let parsed=null;if(link){try{parsed=new URL(link);if(!['http:','https:'].includes(parsed.protocol))throw Error();}catch{status.textContent='Enter a complete https:// link.';return;}}
+ const btn=$('sol-save');btn.disabled=true;status.textContent='Checking GitHub and publishing…';
  try{
-  const current=await fetchManaged(),lesson=current.data.lessons.find(x=>x.id===id);if(!lesson)throw new Error('Lesson not found. Reload the list.');
-  const head=await manageApi(current.base+'/git/commits/'+current.sha);const tree=[];
-  let finalUrl=parsed?.href||url;
-  if(!hide&&file){const bytes=new Uint8Array(await file.arrayBuffer());const blob=await manageApi(current.base+'/git/blobs','POST',{content:bytesBase64(bytes),encoding:'base64'});const filename='solutions/'+slug(id)+'-'+Date.now()+'.pdf';tree.push({path:filename,mode:'100644',type:'blob',sha:blob.sha});finalUrl=filename;}
-  const next=structuredClone(current.data),target=next.lessons.find(x=>x.id===id);
-  if(hide)delete target.homeworkSolution;
-  else target.homeworkSolution={url:finalUrl,label:$('sol-label').value.trim()||'View homework solutions'};
-  const dataBlob=await manageApi(current.base+'/git/blobs','POST',{content:jsString(next),encoding:'utf-8'});tree.push({path:'data.js',mode:'100644',type:'blob',sha:dataBlob.sha});
-  const newTree=await manageApi(current.base+'/git/trees','POST',{base_tree:head.tree.sha,tree});
-  const commit=await manageApi(current.base+'/git/commits','POST',{message:(hide?'Hide':'Release')+' homework solutions: '+lesson.title,tree:newTree.sha,parents:[current.sha]});
-  await manageApi(current.base+current.refPath.replace('/git/ref/','/git/refs/'),'PATCH',{sha:commit.sha,force:false});
-  status.textContent=hide?'✓ Solutions link hidden. Previously uploaded PDFs are still public.':'✓ Solutions released to students. GitHub Pages may take a moment to update.';
-  $('sol-file').value='';$('sol-url').value='';$('gh-token').value='';
- }catch(err){status.textContent='Update not confirmed: '+err.message+' Check GitHub before retrying.';}finally{btn.disabled=false;$('sol-hide').disabled=false;}
+  const id=solEditing?solEditing.id:'solutions-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+  const path=file?'solutions/'+(slug(title)||'solutions')+'-'+date+'-'+Date.now().toString(36)+'.pdf':null;
+  await solCommit(latest=>{
+   const list=latest.solutions||[];const existing=list.find(x=>x.id===id);
+   if(solEditing&&JSON.stringify(existing)!==JSON.stringify(solEditing))throw new Error('This entry changed on GitHub. Load the list again before editing.');
+   const url=path||(parsed?parsed.href:(existing?existing.url:''));
+   if(!url)throw new Error('No file or link to publish.');
+   const entry={id,date,title,url};
+   return {...latest,solutions:[entry,...list.filter(x=>x.id!==id)].sort((a,b)=>String(b.date).localeCompare(String(a.date)))};
+  },(solEditing?'Update':'Add')+' solutions: '+title,file?{file,path}:null);
+  solClear();status.textContent='✓ Published. It will appear on the Solutions tab once GitHub Pages updates (usually a minute or two).';
+ }catch(err){status.textContent='Not published: '+err.message+' Check GitHub before retrying.';}
+ finally{btn.disabled=false;}
+});
+// Link files that are already on the site (attached to lessons) without uploading them again.
+let impSnapshot=null;
+const impLooksLikeSolutions=r=>/solution|answer|worked|marking/i.test((r.title||'')+' '+(r.url||''));
+function impRender(){
+ const host=$('sol-import');host.replaceChildren();
+ if(!impSnapshot){$('sol-import-add').hidden=true;return;}
+ const data=impSnapshot.data,showAll=$('sol-import-all').checked;
+ const taken=new Set([...(data.solutions||[]).map(x=>x.url),...data.lessons.filter(l=>l.homeworkSolution&&l.homeworkSolution.url).map(l=>l.homeworkSolution.url)]);
+ const lessonOf={};for(const l of data.lessons)for(const id of (l.resources||[]))lessonOf[id]=l;
+ const list=data.resources.filter(r=>r.url&&!taken.has(r.url)&&(showAll||impLooksLikeSolutions(r)));
+ if(!list.length){host.textContent=showAll?'Every file is already on the Solutions tab.':'No more files that look like solutions. Tick “Show every file” to see them all.';$('sol-import-add').hidden=true;return;}
+ for(const r of list){
+  const lesson=lessonOf[r.id];
+  const row=document.createElement('div');row.className='imp-row';row.dataset.rid=r.id;row.style.cssText='border-bottom:1px solid #d6e1f1;padding:10px 0;display:grid;grid-template-columns:auto 1fr 9.5rem;gap:8px 10px;align-items:center';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=impLooksLikeSolutions(r);cb.setAttribute('aria-label','Add '+r.title);
+  const title=document.createElement('input');title.value=r.title||'';title.maxLength=120;title.setAttribute('aria-label','Title');
+  const date=document.createElement('input');date.type='date';date.value=(lesson&&lesson.date)||solToday();date.setAttribute('aria-label','Date');
+  const note=document.createElement('small');note.style.gridColumn='2 / 4';note.textContent=(lesson?'On lesson: '+lesson.date+' '+lesson.title:'Not attached to a lesson')+' · '+(/^https?:/.test(r.url)?'Link':'Uploaded file');
+  row.append(cb,title,date,note);host.append(row);
+ }
+ $('sol-import-add').hidden=false;
 }
-$('sol-release').addEventListener('click',()=>solPublish(false));
-$('sol-hide').addEventListener('click',()=>solPublish(true));
+$('sol-import-all').addEventListener('change',impRender);
+$('sol-import-load').addEventListener('click',async()=>{
+ const b=$('sol-import-load');b.disabled=true;$('sol-import-status').textContent='Looking at the site…';
+ try{impSnapshot=await fetchManaged();$('sol-import-all-wrap').style.display='block';impRender();$('sol-import-status').textContent='Tick the files to add. You can change the title or date first.';}
+ catch(e){$('sol-import-status').textContent='Could not load: '+e.message;}finally{b.disabled=false;}
+});
+$('sol-import-add').addEventListener('click',async()=>{
+ const rows=[...document.querySelectorAll('.imp-row')].filter(r=>r.querySelector('input[type=checkbox]').checked);
+ const status=$('sol-import-status');
+ if(!rows.length){status.textContent='Tick at least one file.';return;}
+ const picks=rows.map(r=>({rid:r.dataset.rid,title:r.children[1].value.trim(),date:r.children[2].value}));
+ if(picks.some(p=>!p.title||!p.date)){status.textContent='Every ticked file needs a title and a date.';return;}
+ const btn=$('sol-import-add');btn.disabled=true;status.textContent='Publishing…';
+ try{
+  await solCommit(latest=>{
+   const list=latest.solutions||[],have=new Set(list.map(x=>x.url)),added=[];
+   for(const p of picks){const r=latest.resources.find(x=>x.id===p.rid);if(!r||have.has(r.url))continue;have.add(r.url);added.push({id:'solutions-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),date:p.date,title:p.title,url:r.url});}
+   if(!added.length)throw new Error('Those files are already on the Solutions tab.');
+   return {...latest,solutions:[...added,...list].sort((a,b)=>String(b.date).localeCompare(String(a.date)))};
+  },'Add existing files to Solutions tab ('+picks.length+')',null);
+  impSnapshot=solSnapshot;impRender();status.textContent='✓ Added '+picks.length+' to the Solutions tab. It updates once GitHub Pages refreshes.';
+ }catch(err){status.textContent='Not published: '+err.message;}finally{btn.disabled=false;}
+});
+async function solDelete(x){
+ if(!confirm('Remove “'+x.title+'” from the Solutions tab? An uploaded PDF stays in GitHub.'))return;
+ $('sol-status').textContent='Removing…';
+ try{
+  await solCommit(latest=>{const existing=(latest.solutions||[]).find(y=>y.id===x.id);if(!existing)throw new Error('Already removed. Load the list again.');if(JSON.stringify(existing)!==JSON.stringify(x))throw new Error('This entry changed on GitHub. Load the list again.');return {...latest,solutions:(latest.solutions||[]).filter(y=>y.id!==x.id)};},'Remove solutions: '+x.title,null);
+  if(solEditing&&solEditing.id===x.id)solClear();
+  $('sol-status').textContent='✓ Removed.';
+ }catch(err){$('sol-status').textContent='Not removed: '+err.message;}
+}
 })();
 </script></body></html>

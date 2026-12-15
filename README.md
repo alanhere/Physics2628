@@ -1,5 +1,5 @@
 Physics2628 — 5th Year Physics Learning Hub
-A mobile-friendly class website for 5th Year Physics. Students open the Class Log to find recent classwork, homework, files, links and released homework solutions. The site also has Topics, Resources and an interactive Skills Centre.
+A mobile-friendly class website for 5th Year Physics. Students open the Class Log to find recent classwork, homework, files and links. The site also has a Solutions tab, Topics, Resources and an interactive Skills Centre.
 
 Student website: https://alanhere.github.io/Physics2628/
 Teacher Editor: https://alanhere.github.io/Physics2628/teacher-editor.html
@@ -8,7 +8,7 @@ Updating lessons and resources
 1. Open the Teacher Editor and enter the GitHub publishing details/token when prompted.
 2. To add or change classwork and homework, use the lesson form or Manage Published Lessons. Attach PDFs or add links as needed, then publish.
 3. To add, edit or remove items in the Resources section, use Manage All Resources. Resources can be displayed in Resources, Skills Centre, or both.
-4. To publish worked answers, use Homework Solutions: load the published lessons, select the correct lesson, attach a PDF or add a link, then choose Release solutions. Only release answers when students should see them.
+4. To publish solutions, use the Solutions panel: choose the date, type a short title such as "Page 30, questions 1 to 5", then attach a PDF or paste a Google Drive link and publish. They appear on the Solutions tab of the student website. The same panel lists every solutions entry so you can edit or remove one.
 5. Refresh the student website after GitHub Pages has updated to check the changes.
 Updating the website itself
 Website code is stored in this repository. Edit or upload the relevant file on GitHub and commit to main; GitHub Pages then updates the public site.
