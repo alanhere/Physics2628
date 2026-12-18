@@ -5,6 +5,23 @@ window.HUB_DATA = {
   "teacherNote": "Sample content for demonstration. Your teacher will publish real lesson updates here.",
   "lessons": [
     {
+      "id": "lesson-2026-12-18-2d-momentum-collisions",
+      "date": "2026-12-18",
+      "topic": "Mechanics",
+      "title": "2D momentum Collisions",
+      "summary": "We started on solving 2D collisions involving snooker balls where following the collision, each ball goes at an angle. \nWe didn't complete so will redo on Monday.",
+      "intentions": [],
+      "activities": [],
+      "homework": "Review the Solutions to previous nights homework that are typical momentum questions.",
+      "due": "",
+      "additionalInstructions": "",
+      "resources": [
+        "lesson-2026-12-18-2d-momentum-collisions-resource-1",
+        "lesson-2026-12-18-2d-momentum-collisions-resource-2"
+      ],
+      "example": false
+    },
+    {
       "id": "lesson-2026-12-15-conservation-of-momentum",
       "date": "2026-12-15",
       "topic": "Mechanics",
@@ -1263,6 +1280,22 @@ window.HUB_DATA = {
       "type": "Video",
       "description": "Attached to Conservation of Momentum",
       "url": "https://youtu.be/VVC_9Qi6zvw?si=1FqsuhcwYStSz4HW"
+    },
+    {
+      "id": "lesson-2026-12-18-2d-momentum-collisions-resource-1",
+      "title": "Momentum Collisions Worked Solutions 5 Step Method.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to 2D momentum Collisions",
+      "url": "uploads/lesson-2026-12-18-2d-momentum-collisions-Momentum-Collisions-Worked-Solutions-5-Step-Method.pdf"
+    },
+    {
+      "id": "lesson-2026-12-18-2d-momentum-collisions-resource-2",
+      "title": "2d collision start class notes.pdf",
+      "topic": "Mechanics",
+      "type": "File",
+      "description": "Attached to 2D momentum Collisions",
+      "url": "uploads/lesson-2026-12-18-2d-momentum-collisions-2d-collision-start-class-notes.pdf"
     }
   ],
   "skills": [
